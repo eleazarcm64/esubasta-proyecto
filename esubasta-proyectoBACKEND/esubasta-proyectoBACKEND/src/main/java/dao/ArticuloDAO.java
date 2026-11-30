@@ -45,6 +45,21 @@ public class ArticuloDAO {
         }
     }
 
+    public Categoria guardarCategoria(Categoria categoria) {
+        EntityManager em = HibernateUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            em.persist(categoria);
+            em.getTransaction().commit();
+            return categoria;
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public List<Articulo> listarActivos() {
         EntityManager em = HibernateUtil.getEntityManager();
         try {

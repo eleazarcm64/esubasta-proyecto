@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritos - eSubasta</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --border-color: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 4px solid var(--primary-color);
+            padding: 18px 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.9em;
+        }
+
+        .brand h1 span {
+            color: var(--accent-color);
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: #666;
+            font-size: 0.92em;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background-color: #ecf0f1;
+            font-size: 0.9em;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.92em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        .form-group input:read-only {
+            background-color: #eee;
+            color: #777;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92em;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: #fff;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82em;
+            font-weight: 700;
+        }
+
+        .badge-id {
+            background-color: #ecf0f1;
+            color: var(--primary-color);
+        }
+
+        .badge-activo {
+            background-color: #e8f6ed;
+            color: var(--success-color);
+        }
+
+        .badge-info {
+            background-color: #ebf5fb;
+            color: var(--info-color);
+        }
+
+        .precio {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .mensaje-estado {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .mensaje-ok {
+            display: block;
+            background-color: #e8f6ed;
+            color: var(--success-color);
+            border: 1px solid #a9dfbf;
+        }
+
+        .mensaje-error {
+            display: block;
+            background-color: #fdedec;
+            color: var(--accent-color);
+            border: 1px solid #f5b7b1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.88em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <h1>e<span>Subasta</span></h1>
+                <p>Encuentra tus ofertas favoritas / compradas y Realizadas!</p>
+            </div>
+            <nav>
+                <a href="index.html">Subastas</a>
+                <a href="articulo.html">Detalle y Pujas</a>
+                <a href="publicar.html">Publicar Artículo</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="favoritos.html" class="active">Favoritos</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid-2">
+            <section class="card">
+                <h2>Registrar Favorito</h2>
+                <form id="formFavorito">
+                    <div class="form-group">
+                        <label for="id_favorito">ID Favorito</label>
+                        <input type="text" id="id_favorito" name="id_favorito" placeholder="Autogenerado" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_usuario">Usuario</label>
+                        <select id="id_usuario" name="id_usuario" required>
+                            <option value="2">2 - Ana Lopez</option>
+                            <option value="5">5 - Diego Ramos</option>
+                            <option value="6">6 - Lucia Fernandez</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_articulo">Artículo</label>
+                        <select id="id_articulo" name="id_articulo" required>
+                            <option value="1">1 - iPhone 11 usado</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%;">Guardar en Favoritos</button>
+                </form>
+                <div id="estadoFav" class="mensaje-estado"></div>
+            </section>
+
+            <section class="card">
+                <h2>Lista de Favoritos</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Artículo</th>
+                                <th>Precio Actual</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaFavoritos">
+                            <tr>
+                                <td colspan="5">Selecciona un usuario para consultar sus favoritos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>eSubasta &mdash; Descubre el Verdadero Valor de las Cosas</footer>
+
+    <script>
+        const API_URL = "http://localhost:8080/api";
+
+        async function cargarSelects() {
+            try {
+                const [resU, resA] = await Promise.all([
+                    fetch(`${API_URL}/usuarios`),
+                    fetch(`${API_URL}/articulos/activos`)
+                ]);
+                if (resU.ok) {
+                    const usuarios = await resU.json();
+                    const selU = document.getElementById("id_usuario");
+                    selU.innerHTML = "";
+                    usuarios.forEach(u => {
+                        const opt = document.createElement("option");
+                        opt.value = u.id_usuario;
+                        opt.textContent = `${u.id_usuario} - ${u.nombre}`;
+                        selU.appendChild(opt);
+                    });
+                }
+                if (resA.ok) {
+                    const articulos = await resA.json();
+                    const selA = document.getElementById("id_articulo");
+                    selA.innerHTML = "";
+                    articulos.forEach(a => {
+                        const opt = document.createElement("option");
+                        opt.value = a.id_articulo;
+                        opt.textContent = `${a.id_articulo} - ${a.titulo}`;
+                        selA.appendChild(opt);
+                    });
+                }
+                await cargarFavoritos();
+            } catch (e) {
+                mostrarError("No se pudieron cargar usuarios, artículos o favoritos.");
+            }
+        }
+
+        async function cargarFavoritos() {
+            const idUsuario = document.getElementById("id_usuario").value;
+            const tbody = document.getElementById("tablaFavoritos");
+            if (!idUsuario) {
+                tbody.innerHTML = '<tr><td colspan="5">Selecciona un usuario.</td></tr>';
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/favoritos?id_usuario=${encodeURIComponent(idUsuario)}`);
+                const favoritos = await res.json();
+                if (!res.ok) throw new Error(favoritos.error || "No se pudieron cargar los favoritos.");
+                tbody.innerHTML = "";
+                if (favoritos.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5">Este usuario todavía no tiene favoritos guardados.</td></tr>';
+                    return;
+                }
+                favoritos.forEach(f => {
+                    const tr = document.createElement("tr");
+                    const id = document.createElement("td");
+                    const badge = document.createElement("span");
+                    badge.className = "badge badge-id";
+                    badge.textContent = f.id_favorito;
+                    id.appendChild(badge);
+                    const usuario = document.createElement("td");
+                    usuario.textContent = f.nombre_usuario;
+                    const articulo = document.createElement("td");
+                    const titulo = document.createElement("strong");
+                    titulo.textContent = f.titulo_articulo;
+                    articulo.appendChild(titulo);
+                    const precio = document.createElement("td");
+                    precio.className = "precio";
+                    precio.textContent = `S/ ${Number(f.precio_actual).toFixed(2)}`;
+                    const acciones = document.createElement("td");
+                    const ver = document.createElement("a");
+                    ver.href = `articulo.html?id=${f.id_articulo}`;
+                    ver.className = "btn btn-primary";
+                    ver.textContent = "Ver";
+                    const quitar = document.createElement("button");
+                    quitar.type = "button";
+                    quitar.className = "btn btn-warning";
+                    quitar.style.marginLeft = "6px";
+                    quitar.textContent = "Quitar";
+                    quitar.addEventListener("click", () => quitarFavorito(f.id_favorito));
+                    acciones.append(ver, quitar);
+                    tr.append(id, usuario, articulo, precio, acciones);
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="5">No se pudieron cargar los favoritos del servidor.</td></tr>';
+            }
+        }
+
+        function mostrarError(mensaje) {
+            const estado = document.getElementById("estadoFav");
+            estado.textContent = mensaje;
+            estado.className = "mensaje-estado mensaje-error";
+        }
+
+        async function quitarFavorito(idFavorito) {
+            try {
+                const res = await fetch(`${API_URL}/favoritos/${idFavorito}`, { method: "DELETE" });
+                if (!res.ok) throw new Error("No se pudo quitar el favorito.");
+                await cargarFavoritos();
+            } catch (e) {
+                mostrarError(e.message || "No se pudo quitar el favorito.");
+            }
+        }
+
+        document.getElementById("id_usuario").addEventListener("change", cargarFavoritos);
+
+        document.getElementById("formFavorito").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const estado = document.getElementById("estadoFav");
+            const payload = {
+                id_usuario: Number(document.getElementById("id_usuario").value),
+                id_articulo: Number(document.getElementById("id_articulo").value)
+            };
+            try {
+                const res = await fetch(`${API_URL}/favoritos`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || "No se pudo guardar el favorito.");
+                estado.textContent = "Favorito guardado. Se conservará al volver a abrir esta página.";
+                estado.className = "mensaje-estado mensaje-ok";
+                await cargarFavoritos();
+            } catch (err) {
+                mostrarError(err.message || "No se pudo conectar con el servidor.");
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", cargarSelects);
+    </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subastas Activas - eSubasta</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --border-color: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 4px solid var(--primary-color);
+            padding: 18px 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.9em;
+        }
+
+        .brand h1 span {
+            color: var(--accent-color);
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: #666;
+            font-size: 0.92em;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background-color: #ecf0f1;
+            font-size: 0.9em;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.92em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        .form-group input:read-only {
+            background-color: #eee;
+            color: #777;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92em;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: #fff;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82em;
+            font-weight: 700;
+        }
+
+        .badge-id {
+            background-color: #ecf0f1;
+            color: var(--primary-color);
+        }
+
+        .badge-activo {
+            background-color: #e8f6ed;
+            color: var(--success-color);
+        }
+
+        .badge-info {
+            background-color: #ebf5fb;
+            color: var(--info-color);
+        }
+
+        .precio {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .mensaje-estado {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .mensaje-ok {
+            display: block;
+            background-color: #e8f6ed;
+            color: var(--success-color);
+            border: 1px solid #a9dfbf;
+        }
+
+        .mensaje-error {
+            display: block;
+            background-color: #fdedec;
+            color: var(--accent-color);
+            border: 1px solid #f5b7b1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.88em;
+        }
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .filtros input, .filtros select {
+            padding: 9px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        .filtros input {
+            flex: 1;
+            min-width: 220px;
+        }
+        .subastas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .subasta-item {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid var(--primary-color);
+        }
+        .subasta-titulo {
+            margin: 6px 0 8px;
+            font-size: 1.2em;
+            color: var(--primary-color);
+        }
+        .subasta-desc {
+            color: #666;
+            font-size: 0.92em;
+            margin-bottom: 14px;
+        }
+        .subasta-meta {
+            font-size: 0.88em;
+            color: #555;
+            margin-bottom: 14px;
+        }
+        .subasta-acciones {
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <h1>e<span>Subasta</span></h1>
+                <p>Subastas activas conectadas las 24 horas de los 7 dias!</p>
+            </div>
+            <nav>
+                <a href="index.html" class="active">Subastas</a>
+                <a href="articulo.html">Detalle y Pujas</a>
+                <a href="publicar.html">Publicar Artículo</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Explorar Subastas Activas</h2>
+            <div class="filtros">
+                <input type="text" id="buscarTitulo" placeholder="Buscar artículo por título...">
+                <select id="filtroCategoria">
+                    <option value="">Todas las categorías</option>
+                </select>
+                <button type="button" class="btn btn-primary" onclick="cargarSubastas()">Buscar / Actualizar</button>
+            </div>
+            <div id="estadoCarga" class="mensaje-estado"></div>
+        </div>
+
+        <div id="listaSubastas" class="subastas-grid"></div>
+    </div>
+
+    <footer>eSubasta &mdash; Descubre el Verdadero Valor de las Cosas</footer>
+
+    <script>
+        const API_URL = "http://localhost:8080/api";
+
+        function mostrarMensaje(texto, esError = false) {
+            const el = document.getElementById("estadoCarga");
+            el.textContent = texto;
+            el.className = "mensaje-estado " + (esError ? "mensaje-error" : "mensaje-ok");
+        }
+
+        async function cargarCategorias() {
+            try {
+                const res = await fetch(`${API_URL}/categorias`);
+                if (!res.ok) return;
+                const categorias = await res.json();
+                const select = document.getElementById("filtroCategoria");
+                categorias.forEach(c => {
+                    const opt = document.createElement("option");
+                    opt.value = c.id_categoria;
+                    opt.textContent = c.nombre;
+                    select.appendChild(opt);
+                });
+            } catch (e) {
+                // Si el backend aún no está levantado, se mantiene la opción por defecto
+            }
+        }
+
+        function renderizarSubastas(articulos) {
+            const contenedor = document.getElementById("listaSubastas");
+            contenedor.innerHTML = "";
+
+            if (!articulos || articulos.length === 0) {
+                contenedor.innerHTML = '<div class="card"><p>No hay subastas activas que coincidan con el filtro.</p></div>';
+                return;
+            }
+
+            articulos.forEach(art => {
+                const catNombre = art.categoria ? art.categoria.nombre : "General";
+                const vendedorNombre = art.vendedor ? art.vendedor.nombre : "Vendedor";
+                const card = document.createElement("div");
+                card.className = "subasta-item";
+                card.innerHTML = `
+                    <div>
+                        <span class="badge badge-info">${catNombre}</span>
+                        <span class="badge badge-activo">${art.estado || "activa"}</span>
+                        <h3 class="subasta-titulo">${art.titulo}</h3>
+                        <p class="subasta-desc">${art.descripcion || "Sin descripción"}</p>
+                        <div class="subasta-meta">
+                            <div>Precio inicial: <strong>S/ ${(art.precio_inicial || 0).toFixed(2)}</strong></div>
+                            <div>Precio actual: <span class="precio">S/ ${(art.precio_actual || 0).toFixed(2)}</span></div>
+                            <div>Vendedor: ${vendedorNombre}</div>
+                            <div>Cierre: ${art.fecha_fin || "Por confirmar"}</div>
+                        </div>
+                    </div>
+                    <div class="subasta-acciones">
+                        <a href="articulo.html?id=${art.id_articulo}" class="btn btn-accent">Ver y Pujar</a>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        async function cargarSubastas() {
+            const titulo = document.getElementById("buscarTitulo").value.trim();
+            const idCat = document.getElementById("filtroCategoria").value;
+            const url = titulo
+                ? `${API_URL}/articulos?titulo=${encodeURIComponent(titulo)}`
+                : `${API_URL}/articulos/activos`;
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Error HTTP " + res.status);
+                let datos = await res.json();
+                if (idCat) {
+                    datos = datos.filter(a => a.categoria && String(a.categoria.id_categoria) === idCat);
+                }
+                renderizarSubastas(datos);
+                mostrarMensaje(`Mostrando ${datos.length} subasta(s) desde el almacen.`);
+            } catch (err) {
+                mostrarMensaje("No se pudo conectar con http://localhost:8080/api. Verifica que Main.java esté ejecutándose.", true);
+                renderizarSubastas([
+                    {
+                        id_articulo: 1,
+                        titulo: "iPhone 11 usado (Ejemplo sin conexión)",
+                        descripcion: "Buen estado, batería 85%, con caja",
+                        precio_inicial: 500,
+                        precio_actual: 750,
+                        estado: "activa",
+                        fecha_fin: "2026-12-01T18:00:00",
+                        categoria: { id_categoria: 1, nombre: "Electrónica" },
+                        vendedor: { nombre: "Juan Perez" }
+                    }
+                ]);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarCategorias();
+            cargarSubastas();
+        });
+    </script>
+</body>
+</html>

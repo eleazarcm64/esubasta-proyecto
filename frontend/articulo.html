@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Artículo y Pujas - eSubasta</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --border-color: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 4px solid var(--primary-color);
+            padding: 18px 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.9em;
+        }
+
+        .brand h1 span {
+            color: var(--accent-color);
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: #666;
+            font-size: 0.92em;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background-color: #ecf0f1;
+            font-size: 0.9em;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.92em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        .form-group input:read-only {
+            background-color: #eee;
+            color: #777;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92em;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: #fff;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82em;
+            font-weight: 700;
+        }
+
+        .badge-id {
+            background-color: #ecf0f1;
+            color: var(--primary-color);
+        }
+
+        .badge-activo {
+            background-color: #e8f6ed;
+            color: var(--success-color);
+        }
+
+        .badge-info {
+            background-color: #ebf5fb;
+            color: var(--info-color);
+        }
+
+        .precio {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .mensaje-estado {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .mensaje-ok {
+            display: block;
+            background-color: #e8f6ed;
+            color: var(--success-color);
+            border: 1px solid #a9dfbf;
+        }
+
+        .mensaje-error {
+            display: block;
+            background-color: #fdedec;
+            color: var(--accent-color);
+            border: 1px solid #f5b7b1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.88em;
+        }
+        .detalle-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 850px) {
+            .detalle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .precio-box {
+            background-color: #e8f6ed;
+            border-left: 5px solid var(--success-color);
+            padding: 14px;
+            border-radius: 6px;
+            margin: 14px 0;
+        }
+        .precio-box .monto {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--success-color);
+        }
+        .subasta-tiempo {
+            margin: 10px 0 0;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <h1>e<span>Subasta</span></h1>
+                <p>Detalle del artículo, historial y realización de pujas</p>
+            </div>
+            <nav>
+                <a href="index.html">Subastas</a>
+                <a href="articulo.html" class="active">Detalle y Pujas</a>
+                <a href="publicar.html">Publicar Artículo</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="form-group" style="max-width: 320px; margin-bottom: 0;">
+                <label for="selectorArticuloId">ID del Artículo a consultar</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="number" id="selectorArticuloId" min="1" value="1">
+                    <button type="button" class="btn btn-primary" onclick="cargarDetalle()">Cargar</button>
+                </div>
+            </div>
+            <div id="estadoDetalle" class="mensaje-estado"></div>
+        </div>
+
+        <div class="detalle-grid">
+            <div>
+                <div class="card">
+                    <span id="artCategoria" class="badge badge-info">Categoría</span>
+                    <span id="artEstado" class="badge badge-activo">activa</span>
+                    <h2 id="artTitulo" style="border: none; padding-bottom: 0; margin-top: 8px;">Selecciona un artículo</h2>
+                    <p id="artDescripcion" style="color: #555;"></p>
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 16px 0;">
+                    <p><strong>Precio inicial:</strong> <span id="artPrecioInicial">S/ 0.00</span></p>
+                    <p><strong>Precio de reserva:</strong> <span id="artPrecioReserva">No especificado</span></p>
+                    <p><strong>Fecha fin:</strong> <span id="artFechaFin">-</span></p>
+                    <p id="artTiempoRestante" class="subasta-tiempo">Tiempo restante: -</p>
+                    <p><strong>Vendedor:</strong> <span id="artVendedor">-</span></p>
+                </div>
+
+                <div class="card">
+                    <h2>Historial de Pujas</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Puja</th>
+                                    <th>Comprador</th>
+                                    <th>Monto</th>
+                                    <th>Posición</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaPujas">
+                                <tr>
+                                    <td colspan="4">Sin pujas cargadas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card">
+                    <h2>Realizar una Puja</h2>
+                    <div class="precio-box">
+                        <div style="font-size: 0.88em; color: #2e7d32;">Puja más alta (la subasta sigue abierta)</div>
+                        <div id="artPrecioActual" class="monto">S/ 0.00</div>
+                        <div id="artLiderActual" style="font-size: 0.9em; color: #2e7d32;"></div>
+                    </div>
+
+                    <form id="formPuja">
+                        <div class="form-group">
+                            <label for="id_comprador">ID Comprador</label>
+                            <input type="number" id="id_comprador" name="id_comprador" min="1" placeholder="Ej. 2 (Ana Lopez)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monto">Tu oferta (S/)</label>
+                            <input type="number" id="monto" name="monto" step="0.01" min="0.01" placeholder="Supera la puja más alta" required>
+                        </div>
+
+                        <button id="botonPuja" type="submit" class="btn btn-accent" style="width: 100%;">Superar oferta</button>
+                    </form>
+                    <div id="mensajePuja" class="mensaje-estado"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>eSubasta &mdash; Descubre el Verdadero Valor de las Cosas</footer>
+
+    <script>
+        const API_URL = "http://localhost:8080/api";
+        let articuloCargado = null;
+        let intervaloActualizacion = null;
+
+        function mostrarEstado(id, texto, esError = false) {
+            const el = document.getElementById(id);
+            el.textContent = texto;
+            el.className = "mensaje-estado " + (esError ? "mensaje-error" : "mensaje-ok");
+        }
+
+        async function cargarDetalle(silencioso = false) {
+            const idArt = parseInt(document.getElementById("selectorArticuloId").value, 10);
+            if (!idArt || idArt < 1) return;
+
+            try {
+                const resArt = await fetch(`${API_URL}/articulos/activos`);
+                if (!resArt.ok) throw new Error("Error cargando artículos");
+                const activos = await resArt.json();
+                const art = activos.find(a => a.id_articulo === idArt);
+
+                if (art) {
+                    document.getElementById("selectorArticuloId").value = art.id_articulo;
+                    document.getElementById("artTitulo").textContent = art.titulo;
+                    document.getElementById("artDescripcion").textContent = art.descripcion || "Sin descripción";
+                    document.getElementById("artCategoria").textContent = art.categoria ? art.categoria.nombre : "General";
+                    document.getElementById("artEstado").textContent = art.estado || "activa";
+                    document.getElementById("artPrecioInicial").textContent = `S/ ${(art.precio_inicial || 0).toFixed(2)}`;
+                    document.getElementById("artPrecioActual").textContent = `S/ ${(art.precio_actual || 0).toFixed(2)}`;
+                    document.getElementById("artPrecioReserva").textContent = art.precio_reserva != null ? `S/ ${Number(art.precio_reserva).toFixed(2)}` : "No especificado";
+                    document.getElementById("artFechaFin").textContent = art.fecha_fin || "-";
+                    document.getElementById("artVendedor").textContent = art.vendedor ? `${art.vendedor.nombre} (${art.vendedor.email})` : "-";
+                    articuloCargado = art;
+                    const montoInput = document.getElementById("monto");
+                    const minimo = Number(art.precio_actual || 0) + 10;
+                    montoInput.min = minimo.toFixed(2);
+                    montoInput.placeholder = `Minimo S/ ${minimo.toFixed(2)}`;
+                    if (document.activeElement !== montoInput || !montoInput.value) montoInput.value = minimo.toFixed(2);
+                    actualizarCuentaRegresiva(art.fecha_fin);
+                    await cargarPujas(art.id_articulo);
+                    if (!silencioso) mostrarEstado("estadoDetalle", "Subasta abierta. Los datos se actualizan cada 5 segundos.");
+                } else {
+                    mostrarEstado("estadoDetalle", "No se encontró el artículo solicitado en subastas activas.", true);
+                }
+            } catch (e) {
+                mostrarEstado("estadoDetalle", "Backend no disponible en http://localhost:8080.", true);
+            }
+        }
+
+        function actualizarCuentaRegresiva(fechaFin) {
+            const restante = fechaFin ? new Date(fechaFin).getTime() - Date.now() : 0;
+            const elemento = document.getElementById("artTiempoRestante");
+            const boton = document.getElementById("botonPuja");
+            if (restante <= 0) {
+                elemento.textContent = "Subasta cerrada";
+                boton.disabled = true;
+                boton.textContent = "Subasta cerrada";
+                return;
+            }
+            const dias = Math.floor(restante / 86400000);
+            const horas = Math.floor((restante % 86400000) / 3600000);
+            const minutos = Math.floor((restante % 3600000) / 60000);
+            const segundos = Math.floor((restante % 60000) / 1000);
+            elemento.textContent = `Tiempo restante: ${dias}d ${horas}h ${minutos}m ${segundos}s`;
+            boton.disabled = false;
+            boton.textContent = "Superar oferta";
+        }
+
+        async function cargarPujas(idArt) {
+            const tbody = document.getElementById("tablaPujas");
+            try {
+                const res = await fetch(`${API_URL}/pujas?id_articulo=${idArt}`);
+                if (!res.ok) throw new Error("Error cargando pujas");
+                const pujas = await res.json();
+                tbody.innerHTML = "";
+                const lider = pujas.find(p => p.es_ganadora);
+                document.getElementById("artLiderActual").textContent = lider
+                    ? `Lider actual: ${lider.comprador ? lider.comprador.nombre : "Comprador"}. Otro participante puede superar su oferta.`
+                    : "Todavia no hay ofertas. Puedes ser el primero.";
+                if (!pujas.length) {
+                    tbody.innerHTML = '<tr><td colspan="4">Aún no hay pujas para este artículo.</td></tr>';
+                    return;
+                }
+                pujas.forEach(p => {
+                    const comprador = p.comprador ? p.comprador.nombre : `Usuario #${p.id_comprador || ""}`;
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><span class="badge badge-id">${p.id_puja}</span></td>
+                        <td>${comprador}</td>
+                        <td class="precio">S/ ${Number(p.monto).toFixed(2)}</td>
+                        <td>${p.es_ganadora ? '<span class="badge badge-activo">Lider actual</span>' : 'Superada'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="4">No se pudo obtener el historial de pujas.</td></tr>';
+            }
+        }
+
+        document.getElementById("formPuja").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id_articulo = parseInt(document.getElementById("selectorArticuloId").value, 10);
+            const id_comprador = parseInt(document.getElementById("id_comprador").value, 10);
+            const monto = parseFloat(document.getElementById("monto").value);
+
+            try {
+                const res = await fetch(`${API_URL}/pujas`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id_articulo, id_comprador, monto })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    mostrarEstado("mensajePuja", data.error || "No se pudo registrar la puja.", true);
+                    return;
+                }
+                mostrarEstado("mensajePuja", `Oferta registrada por S/ ${Number(data.monto).toFixed(2)}. Estas liderando por ahora; la subasta sigue abierta hasta su cierre.`);
+                await cargarDetalle(true);
+            } catch (err) {
+                mostrarEstado("mensajePuja", "Error de conexión con el servidor.", true);
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const idParam = params.get("id");
+            if (idParam) {
+                document.getElementById("selectorArticuloId").value = idParam;
+            }
+            cargarDetalle();
+            if (!intervaloActualizacion) intervaloActualizacion = setInterval(() => cargarDetalle(true), 5000);
+            setInterval(() => {
+                if (articuloCargado) actualizarCuentaRegresiva(articuloCargado.fecha_fin);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - eSubasta</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --border-color: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 4px solid var(--primary-color);
+            padding: 18px 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.9em;
+        }
+
+        .brand h1 span {
+            color: var(--accent-color);
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: #666;
+            font-size: 0.92em;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background-color: #ecf0f1;
+            font-size: 0.9em;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.92em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        .form-group input:read-only {
+            background-color: #eee;
+            color: #777;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92em;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: #fff;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82em;
+            font-weight: 700;
+        }
+
+        .badge-id {
+            background-color: #ecf0f1;
+            color: var(--primary-color);
+        }
+
+        .badge-activo {
+            background-color: #e8f6ed;
+            color: var(--success-color);
+        }
+
+        .badge-info {
+            background-color: #ebf5fb;
+            color: var(--info-color);
+        }
+
+        .precio {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .mensaje-estado {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .mensaje-ok {
+            display: block;
+            background-color: #e8f6ed;
+            color: var(--success-color);
+            border: 1px solid #a9dfbf;
+        }
+
+        .mensaje-error {
+            display: block;
+            background-color: #fdedec;
+            color: var(--accent-color);
+            border: 1px solid #f5b7b1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.88em;
+        }
+        .acciones-usuario { white-space: nowrap; }
+        .modal-fondo { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(20, 30, 40, .55); }
+        .modal-fondo[hidden] { display: none; }
+        .modal-edicion { width: min(100%, 520px); max-height: 90vh; overflow-y: auto; margin: 0; }
+        .acciones-modal { display: flex; gap: 10px; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <h1>e<span>Subasta</span></h1>
+                <p>Crea tu usuario y unete como comprador o vendedor!</p>
+            </div>
+            <nav>
+                <a href="index.html">Subastas</a>
+                <a href="articulo.html">Detalle y Pujas</a>
+                <a href="publicar.html">Publicar Artículo</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="usuarios.html" class="active">Usuarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid-2">
+            <section class="card">
+                <h2>Registrar Usuario</h2>
+                <form id="formUsuario">
+                    <div class="form-group">
+                        <label for="id_usuario">ID Usuario</label>
+                        <input type="text" id="id_usuario" name="id_usuario" placeholder="Autogenerado" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Osmar Yupanqui" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" placeholder="Contraseña" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo">Tipo de usuario</label>
+                        <select id="tipo" name="tipo" required>
+                            <option value="comprador">comprador</option>
+                            <option value="vendedor">vendedor</option>
+                            <option value="ambos">ambos</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">Registrar Usuario</button>
+                </form>
+                <div id="estadoUsr" class="mensaje-estado"></div>
+            </section>
+
+            <section class="card">
+                <h2>Listado de Usuarios</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Tipo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios">
+                            <tr><td colspan="5">Cargando usuarios...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="modalEditar" class="modal-fondo" hidden>
+        <section class="card modal-edicion" role="dialog" aria-modal="true" aria-labelledby="tituloEdicion">
+            <h2 id="tituloEdicion">Editar usuario</h2>
+            <form id="formEdicion">
+                <div class="form-group">
+                    <label for="editarNombre">Nombre</label>
+                    <input id="editarNombre" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="editarEmail">Correo electrónico</label>
+                    <input id="editarEmail" type="email" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="editarTipo">Tipo de usuario</label>
+                    <select id="editarTipo" required>
+                        <option value="comprador">Comprador</option>
+                        <option value="vendedor">Vendedor</option>
+                        <option value="ambos">Ambos</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="passwordNueva">Nueva contraseña (opcional)</label>
+                    <input id="passwordNueva" type="password" autocomplete="new-password" placeholder="Déjala vacía para conservarla">
+                </div>
+                <div class="form-group">
+                    <label for="passwordActual">Contraseña actual para confirmar</label>
+                    <input id="passwordActual" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="acciones-modal">
+                    <button type="submit" class="btn btn-success">Guardar cambios</button>
+                    <button type="button" class="btn btn-secondary" onclick="cerrarEdicion()">Cancelar</button>
+                </div>
+            </form>
+            <div id="estadoEdicion" class="mensaje-estado" role="status"></div>
+        </section>
+    </div>
+
+    <footer>eSubasta &mdash; Descubre el Verdadero Valor de las Cosas</footer>
+
+    <script>
+        const API_URL = "http://localhost:8080/api";
+        let usuarioEnEdicion = null;
+
+        async function cargarUsuarios() {
+            const tbody = document.getElementById("tablaUsuarios");
+            const estado = document.getElementById("estadoUsr");
+            try {
+                const res = await fetch(`${API_URL}/usuarios`);
+                if (!res.ok) throw new Error("Error HTTP");
+                const lista = await res.json();
+                tbody.innerHTML = "";
+                lista.forEach(u => {
+                    const tr = document.createElement("tr");
+                    const id = document.createElement("td");
+                    id.innerHTML = `<span class="badge badge-id"></span>`;
+                    id.firstElementChild.textContent = u.id_usuario;
+                    const nombre = document.createElement("td");
+                    const nombreTexto = document.createElement("strong");
+                    nombreTexto.textContent = u.nombre;
+                    nombre.appendChild(nombreTexto);
+                    const email = document.createElement("td");
+                    email.textContent = u.email;
+                    const tipo = document.createElement("td");
+                    const tipoBadge = document.createElement("span");
+                    tipoBadge.className = "badge badge-info";
+                    tipoBadge.textContent = u.tipo;
+                    tipo.appendChild(tipoBadge);
+                    const acciones = document.createElement("td");
+                    acciones.className = "acciones-usuario";
+                    const boton = document.createElement("button");
+                    boton.type = "button";
+                    boton.className = "btn btn-primary";
+                    boton.textContent = "Editar";
+                    boton.addEventListener("click", () => abrirEdicion(u));
+                    acciones.appendChild(boton);
+                    tr.append(id, nombre, email, tipo, acciones);
+                    tbody.appendChild(tr);
+                });
+                estado.textContent = `${lista.length} usuario(s) cargados.`;
+                estado.className = "mensaje-estado mensaje-ok";
+            } catch (e) {
+                estado.textContent = "Backend no conectado en localhost:8080.";
+                estado.className = "mensaje-estado mensaje-error";
+                tbody.innerHTML = '<tr><td colspan="5">Sin conexión con el servidor Java.</td></tr>';
+            }
+        }
+
+        function abrirEdicion(usuario) {
+            usuarioEnEdicion = usuario.id_usuario;
+            document.getElementById("editarNombre").value = usuario.nombre;
+            document.getElementById("editarEmail").value = usuario.email;
+            document.getElementById("editarTipo").value = usuario.tipo;
+            document.getElementById("passwordNueva").value = "";
+            document.getElementById("passwordActual").value = "";
+            document.getElementById("estadoEdicion").className = "mensaje-estado";
+            document.getElementById("estadoEdicion").textContent = "";
+            document.getElementById("modalEditar").hidden = false;
+            document.getElementById("passwordActual").focus();
+        }
+
+        function cerrarEdicion() {
+            document.getElementById("modalEditar").hidden = true;
+            usuarioEnEdicion = null;
+        }
+
+        document.getElementById("formEdicion").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const estado = document.getElementById("estadoEdicion");
+            const payload = {
+                nombre: document.getElementById("editarNombre").value.trim(),
+                email: document.getElementById("editarEmail").value.trim(),
+                tipo: document.getElementById("editarTipo").value,
+                passwordActual: document.getElementById("passwordActual").value,
+                passwordNueva: document.getElementById("passwordNueva").value
+            };
+            try {
+                const res = await fetch(`${API_URL}/usuarios/${usuarioEnEdicion}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    estado.textContent = data.error || "No se pudieron guardar los cambios.";
+                    estado.className = "mensaje-estado mensaje-error";
+                    return;
+                }
+                cerrarEdicion();
+                await cargarUsuarios();
+                document.getElementById("estadoUsr").textContent = `Usuario #${data.id_usuario} actualizado correctamente.`;
+                document.getElementById("estadoUsr").className = "mensaje-estado mensaje-ok";
+            } catch (err) {
+                estado.textContent = "No se pudo conectar con el servidor.";
+                estado.className = "mensaje-estado mensaje-error";
+            }
+        });
+
+        document.getElementById("formUsuario").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const estado = document.getElementById("estadoUsr");
+            const payload = {
+                nombre: document.getElementById("nombre").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value,
+                tipo: document.getElementById("tipo").value
+            };
+            try {
+                const res = await fetch(`${API_URL}/usuarios/registro`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    estado.textContent = data.error || "No se pudo registrar el usuario.";
+                    estado.className = "mensaje-estado mensaje-error";
+                    return;
+                }
+                estado.textContent = `Usuario "${data.nombre}" registrado con ID #${data.id_usuario}.`;
+                estado.className = "mensaje-estado mensaje-ok";
+                e.target.reset();
+                cargarUsuarios();
+            } catch (err) {
+                estado.textContent = "Error de conexión al registrar usuario.";
+                estado.className = "mensaje-estado mensaje-error";
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", cargarUsuarios);
+    </script>
+</body>
+</html>

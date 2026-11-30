@@ -5,8 +5,10 @@ import com.google.gson.GsonBuilder;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import modelo.Articulo;
+import modelo.Categoria;
 import modelo.Usuario;
 import servicio.ArticuloServicio;
+import servicio.FavoritoServicio;
 import servicio.PujaServicio;
 import servicio.UsuarioServicio;
 
@@ -20,6 +22,7 @@ public class ApiServer {
     private static final Gson gson = new GsonBuilder().setDateFormat("yyyy-MM-dd'T'HH:mm:ss").create();
     private static final UsuarioServicio usuarioServicio = new UsuarioServicio();
     private static final ArticuloServicio articuloServicio = new ArticuloServicio();
+    private static final FavoritoServicio favoritoServicio = new FavoritoServicio();
     private static final PujaServicio pujaServicio = new PujaServicio();
 
     public static void iniciar(int puerto) throws IOException {
@@ -42,6 +45,24 @@ public class ApiServer {
             return respuesta(200, gson.toJson(u));
         }));
 
+        server.createContext("/api/usuarios/", exchange -> manejar(exchange, () -> {
+            if (!"PUT".equals(exchange.getRequestMethod())) return metodoNoPermitido();
+            String[] partes = exchange.getRequestURI().getPath().split("/");
+            if (partes.length != 4) return respuesta(404, "{\"error\":\"Usuario no encontrado.\"}");
+            int id = Integer.parseInt(partes[3]);
+            Map<?, ?> body = gson.fromJson(leerBody(exchange), Map.class);
+            Usuario actualizado = usuarioServicio.actualizar(
+                    id,
+                    (String) body.get("passwordActual"),
+                    (String) body.get("nombre"),
+                    (String) body.get("email"),
+                    (String) body.get("tipo"),
+                    (String) body.get("passwordNueva")
+            );
+            actualizado.setPassword(null);
+            return respuesta(200, gson.toJson(actualizado));
+        }));
+
         server.createContext("/api/usuarios", exchange -> manejar(exchange, () -> {
             if (!"GET".equals(exchange.getRequestMethod())) return metodoNoPermitido();
             var lista = usuarioServicio.listarTodos();
@@ -56,8 +77,57 @@ public class ApiServer {
         }));
 
         server.createContext("/api/categorias", exchange -> manejar(exchange, () -> {
-            if (!"GET".equals(exchange.getRequestMethod())) return metodoNoPermitido();
-            return respuesta(200, gson.toJson(articuloServicio.listarCategorias()));
+            if ("GET".equals(exchange.getRequestMethod())) {
+                return respuesta(200, gson.toJson(articuloServicio.listarCategorias()));
+            }
+            if ("POST".equals(exchange.getRequestMethod())) {
+                Map<?, ?> body = gson.fromJson(leerBody(exchange), Map.class);
+                Categoria categoria = articuloServicio.crearCategoria(
+                        (String) body.get("nombre"),
+                        (String) body.get("descripcion")
+                );
+                return respuesta(201, gson.toJson(categoria));
+            }
+            return metodoNoPermitido();
+        }));
+
+        server.createContext("/api/favoritos", exchange -> manejar(exchange, () -> {
+            String method = exchange.getRequestMethod();
+            String path = exchange.getRequestURI().getPath();
+            if ("GET".equals(method)) {
+                String query = exchange.getRequestURI().getQuery();
+                if (query == null || !query.startsWith("id_usuario=")) {
+                    return respuesta(400, "{\"error\":\"Se requiere id_usuario.\"}");
+                }
+                int idUsuario = Integer.parseInt(query.substring("id_usuario=".length()));
+                var lista = favoritoServicio.listarPorUsuario(idUsuario).stream().map(f -> Map.of(
+                        "id_favorito", f.getId_favorito(),
+                        "id_usuario", f.getUsuario().getId_usuario(),
+                        "nombre_usuario", f.getUsuario().getNombre(),
+                        "id_articulo", f.getArticulo().getId_articulo(),
+                        "titulo_articulo", f.getArticulo().getTitulo(),
+                        "precio_actual", f.getArticulo().getPrecio_actual()
+                )).toList();
+                return respuesta(200, gson.toJson(lista));
+            }
+            if ("POST".equals(method)) {
+                Map<?, ?> body = gson.fromJson(leerBody(exchange), Map.class);
+                int idUsuario = ((Number) body.get("id_usuario")).intValue();
+                int idArticulo = ((Number) body.get("id_articulo")).intValue();
+                var f = favoritoServicio.agregar(idUsuario, idArticulo);
+                return respuesta(200, gson.toJson(Map.of(
+                        "id_favorito", f.getId_favorito(),
+                        "id_usuario", f.getUsuario().getId_usuario(),
+                        "id_articulo", f.getArticulo().getId_articulo()
+                )));
+            }
+            if ("DELETE".equals(method)) {
+                String[] partes = path.split("/");
+                if (partes.length != 4) return respuesta(400, "{\"error\":\"Se requiere el ID del favorito.\"}");
+                boolean eliminado = favoritoServicio.eliminar(Integer.parseInt(partes[3]));
+                return respuesta(eliminado ? 200 : 404, gson.toJson(Map.of("eliminado", eliminado)));
+            }
+            return metodoNoPermitido();
         }));
 
         server.createContext("/api/articulos", exchange -> manejar(exchange, () -> {

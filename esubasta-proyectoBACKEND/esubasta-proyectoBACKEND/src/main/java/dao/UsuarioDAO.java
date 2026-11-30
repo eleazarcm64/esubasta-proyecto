@@ -23,6 +23,21 @@ public class UsuarioDAO {
         }
     }
 
+    public Usuario actualizar(Usuario usuario) {
+        EntityManager em = HibernateUtil.getEntityManager();
+        try {
+            em.getTransaction().begin();
+            Usuario actualizado = em.merge(usuario);
+            em.getTransaction().commit();
+            return actualizado;
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
     public Usuario buscarPorId(int id) {
         EntityManager em = HibernateUtil.getEntityManager();
         try {

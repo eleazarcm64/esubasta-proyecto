@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - eSubasta</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --border-color: #ddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 4px solid var(--primary-color);
+            padding: 18px 24px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.9em;
+        }
+
+        .brand h1 span {
+            color: var(--accent-color);
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            color: #666;
+            font-size: 0.92em;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background-color: #ecf0f1;
+            font-size: 0.9em;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.92em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-family: inherit;
+            background-color: #fff;
+        }
+
+        .form-group input:read-only {
+            background-color: #eee;
+            color: #777;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92em;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: #fff;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82em;
+            font-weight: 700;
+        }
+
+        .badge-id {
+            background-color: #ecf0f1;
+            color: var(--primary-color);
+        }
+
+        .badge-activo {
+            background-color: #e8f6ed;
+            color: var(--success-color);
+        }
+
+        .badge-info {
+            background-color: #ebf5fb;
+            color: var(--info-color);
+        }
+
+        .precio {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .mensaje-estado {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .mensaje-ok {
+            display: block;
+            background-color: #e8f6ed;
+            color: var(--success-color);
+            border: 1px solid #a9dfbf;
+        }
+
+        .mensaje-error {
+            display: block;
+            background-color: #fdedec;
+            color: var(--accent-color);
+            border: 1px solid #f5b7b1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.88em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <h1>e<span>Subasta</span></h1>
+                <p>Formulario de Categoría / Listado de Categorías</p>
+            </div>
+            <nav>
+                <a href="index.html">Subastas</a>
+                <a href="articulo.html">Detalle y Pujas</a>
+                <a href="publicar.html">Publicar Artículo</a>
+                <a href="categorias.html" class="active">Categorías</a>
+                <a href="favoritos.html">Favoritos</a>
+                <a href="usuarios.html">Usuarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid-2">
+            <section class="card">
+                <h2>Formulario de Categoría</h2>
+                <form id="formCategoria">
+                    <div class="form-group">
+                        <label for="id_categoria">ID Categoría</label>
+                        <input type="text" id="id_categoria" name="id_categoria" placeholder="Autogenerado" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Electrónica" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" name="descripcion" placeholder="Descripción de la categoría" required></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-success">Guardar Categoría</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+                </form>
+                <div id="estadoCat" class="mensaje-estado"></div>
+            </section>
+
+            <section class="card">
+                <h2>Listado de Categorías</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCategorias">
+                            <tr><td colspan="3">Cargando categorías...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>eSubasta - Descubre el Verdadero Valor de las Cosas</footer>
+
+    <script>
+        const API_URL = "http://localhost:8080/api";
+
+        async function cargarCategorias() {
+            const tbody = document.getElementById("tablaCategorias");
+            const estado = document.getElementById("estadoCat");
+            try {
+                const res = await fetch(`${API_URL}/categorias`);
+                if (!res.ok) throw new Error("Error HTTP");
+                const lista = await res.json();
+                tbody.innerHTML = "";
+                lista.forEach(c => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><span class="badge badge-id">${c.id_categoria}</span></td>
+                        <td><strong>${c.nombre}</strong></td>
+                        <td>${c.descripcion || ""}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                estado.textContent = `Se cargaron ${lista.length} categoría(s) desde la base de datos.`;
+                estado.className = "mensaje-estado mensaje-ok";
+            } catch (e) {
+                estado.textContent = "Backend no conectado; mostrando categorías iniciales de referencia.";
+                estado.className = "mensaje-estado mensaje-error";
+                tbody.innerHTML = `
+                    <tr><td><span class="badge badge-id">1</span></td><td><strong>Electrónica</strong></td><td>Celulares, laptops, camaras</td></tr>
+                    <tr><td><span class="badge badge-id">2</span></td><td><strong>Hogar</strong></td><td>Muebles, sofa, cocina</td></tr>
+                    <tr><td><span class="badge badge-id">3</span></td><td><strong>Antigüedades</strong></td><td>Relojes, objetos vintage</td></tr>
+                `;
+            }
+        }
+
+        document.getElementById("formCategoria").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const estado = document.getElementById("estadoCat");
+            const payload = {
+                nombre: document.getElementById("nombre").value.trim(),
+                descripcion: document.getElementById("descripcion").value.trim()
+            };
+            try {
+                const res = await fetch(`${API_URL}/categorias`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    estado.textContent = data.error || "No se pudo guardar la categoría.";
+                    estado.className = "mensaje-estado mensaje-error";
+                    return;
+                }
+                estado.textContent = "Categoría guardada.";
+                estado.className = "mensaje-estado mensaje-ok";
+                e.target.reset();
+                await cargarCategorias();
+                estado.textContent = `Categoría "${data.nombre}" guardada en la base de datos.`;
+                estado.className = "mensaje-estado mensaje-ok";
+            } catch (err) {
+                estado.textContent = "No se pudo conectar con el servidor.";
+                estado.className = "mensaje-estado mensaje-error";
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", cargarCategorias);
+    </script>
+</body>
+</html>

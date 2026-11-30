@@ -65,4 +65,17 @@ public class ArticuloServicio {
     public List<Categoria> listarCategorias() {
         return articuloDAO.listarCategorias();
     }
+
+    public Categoria crearCategoria(String nombre, String descripcion) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre de la categoría es obligatorio.");
+        }
+        if (descripcion == null || descripcion.isBlank()) {
+            throw new IllegalArgumentException("La descripción de la categoría es obligatoria.");
+        }
+        Categoria categoria = new Categoria();
+        categoria.setNombre(nombre.trim());
+        categoria.setDescripcion(descripcion.trim());
+        return articuloDAO.guardarCategoria(categoria);
+    }
 }
